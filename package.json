@@ -24,7 +24,19 @@
 	"engines": {
 		"node": ">=22"
 	},
-	"workspaces": ["v1", "v2"],
+	"workspaces": [
+		"v1",
+		"v2"
+	],
+	"overrides": {
+		"@opencode-ai/plugin": {
+			"effect": "4.0.0-beta.107"
+		},
+		"cross-spawn": "7.1.2",
+		"glob": "14.0.6",
+		"minimatch": "11.0.13",
+		"tar": "8.1.9"
+	},
 	"scripts": {
 		"check": "tsc --noEmit",
 		"test": "esbuild test/v1.test.ts test/v2-config.test.ts test/v2-project.test.ts --bundle --platform=node --format=esm --outdir=.test-dist --external:yaml --log-level=warning && node --test .test-dist/v1.test.js .test-dist/v2-config.test.js .test-dist/v2-project.test.js"
